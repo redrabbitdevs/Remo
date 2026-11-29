@@ -111,10 +111,16 @@ export function AddUnit() {
         ) : (
           <p className="muted">{scanError ?? 'No adapters answered. Make sure you are on the same Wi-Fi, or add one by IP address below.'}</p>
         )}
-        {found && !found.length && !scanning && platform === 'desktop' && (
+        {found && !found.length && !scanning && platform === 'desktop' && window.remoNative?.platform === 'win32' && (
           <p className="muted small">
             On Windows, discovery needs Remo to be allowed through Windows Defender Firewall on private networks (Windows asks the first time you scan). If you
             dismissed that prompt, allow “Remo” under Windows Security → Firewall &amp; network protection → Allow an app through firewall.
+          </p>
+        )}
+        {found && !found.length && !scanning && platform === 'desktop' && window.remoNative?.platform === 'linux' && (
+          <p className="muted small">
+            On Linux, discovery needs incoming UDP port 30000 to be open if a firewall is active, e.g. <code>sudo ufw allow 30000/udp</code> or{' '}
+            <code>sudo firewall-cmd --add-port=30000/udp</code>.
           </p>
         )}
       </Card>

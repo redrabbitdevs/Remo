@@ -7,10 +7,13 @@ import { startFakeAdapter } from './fake-adapter';
 test('desktop app boots, relays requests over IPC and adds a LAN unit', async () => {
   const fake = await startFakeAdapter();
   test.skip(!fake.ip, 'No IPv4 address on this machine');
+  const xdg = fs.mkdtempSync(path.join(os.tmpdir(), 'remo-xdg-'));
+  // REMO_E2E_EXECUTABLE=/opt/Remo/remo tests an installed/packaged build instead of the source tree.
+  const packaged = process.env.REMO_E2E_EXECUTABLE;
   const app = await electron.launch({
-    args: [path.join(__dirname, '..'), '--no-sandbox'],
+    ...(packaged ? { executablePath: packaged, args: ['--no-sandbox'] } : { args: [path.join(__dirname, '..'), '--no-sandbox'] }),
     // Allow the fake adapter's address even if it is not in a private range.
-    env: { ...process.env, REMO_EXTRA_HOSTS: fake.ip, REMO_USER_DATA: fs.mkdtempSync(path.join(os.tmpdir(), 'remo-e2e-')) },
+    env: { ...process.env, REMO_EXTRA_HOSTS: fake.ip, REMO_USER_DATA: fs.mkdtempSync(path.join(os.tmpdir(), 'remo-e2e-')), XDG_CONFIG_HOME: xdg },
   });
   try {
     const page = await app.firstWindow();
@@ -35,6 +38,14 @@ test('desktop app boots, relays requests over IPC and adds a LAN unit', async ()
     await expect(page.getByRole('heading', { name: 'Living room' })).toBeVisible({ timeout: 15000 });
     await page.getByRole('switch', { name: 'Power', exact: true }).click();
     await expect(page.getByRole('switch', { name: 'Power', exact: true })).toHaveAttribute('aria-checked', 'true');
+    // Start at login: Windows uses the login-item API; Linux writes a freedesktop autostart entry.
+    if (process.platform === 'linux') {
+      const entry = path.join(xdg, 'autostart', 'remo.desktop');
+      expect(await page.evaluate(() => window.remoNative!.setAutoLaunch!(true))).toBe(true);
+      expect(fs.readFileSync(entry, 'utf8')).toMatch(/Exec=".+" --hidden/);
+      expect(await page.evaluate(() => window.remoNative!.setAutoLaunch!(false))).toBe(false);
+      expect(fs.existsSync(entry)).toBe(false);
+    }
     expect(errors).toEqual([]);
   } finally {
     await app.close();

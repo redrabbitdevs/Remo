@@ -26,7 +26,8 @@ interface NativeBridge {
   openExternal?(url: string): void;
   setTray?(state: { units: { id: string; name: string; on: boolean }[] }): void;
   onTrayAction?(cb: (action: string, id?: string) => void): void;
-  setAutoLaunch?(enabled: boolean): Promise<boolean>;
+  /** Pass a boolean to change it; call without one to read the current state. */
+  setAutoLaunch?(enabled?: boolean): Promise<boolean>;
 }
 
 interface CapacitorPlugin {

@@ -12,6 +12,12 @@ export function Settings() {
   const file = useRef<HTMLInputElement>(null);
   const [autoLaunch, setAutoLaunch] = useState<boolean>();
 
+  const startLabel = window.remoNative?.platform === 'win32' ? 'Start with Windows' : 'Start at login';
+  useEffect(() => {
+    // Read the current state (calling without a boolean only queries it).
+    void window.remoNative?.setAutoLaunch?.().then(setAutoLaunch).catch(() => undefined);
+  }, []);
+
   useEffect(() => {
     if (platform === 'web') void probeBridge(s).then((ok) => setState({ bridgeOk: ok }));
   }, [platform, s.bridgeUrl]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -71,10 +77,10 @@ export function Settings() {
             onChange={(v) => updateSettings({ region: v })}
           />
           {platform === 'desktop' && window.remoNative?.setAutoLaunch && (
-            <Row title="Start with Windows" detail="Runs in the system tray">
+            <Row title={startLabel} detail="Runs in the system tray">
               <Toggle
                 checked={Boolean(autoLaunch)}
-                label="Start with Windows"
+                label={startLabel}
                 onChange={async (v) => setAutoLaunch(await window.remoNative!.setAutoLaunch!(v))}
               />
             </Row>

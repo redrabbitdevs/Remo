@@ -154,7 +154,33 @@ ipcMain.on('remo:set-tray', (_e, state) => {
     buildTrayMenu();
   }
 });
+// Linux has no login-item API in Electron: use a freedesktop autostart entry instead.
+function linuxAutostartFile() {
+  const base = process.env.XDG_CONFIG_HOME || path.join(app.getPath('home'), '.config');
+  return path.join(base, 'autostart', 'remo.desktop');
+}
+
+function setLinuxAutostart(enabled) {
+  const fs = require('node:fs');
+  const file = linuxAutostartFile();
+  if (enabled) {
+    // Inside an AppImage, process.execPath points into a temporary mount: use the AppImage itself.
+    const exe = process.env.APPIMAGE || process.execPath;
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(
+      file,
+      ['[Desktop Entry]', 'Type=Application', 'Name=Remo', 'Comment=Daikin air conditioner controller', `Exec="${exe}" --hidden`, 'Icon=remo', 'X-GNOME-Autostart-enabled=true', 'Terminal=false', ''].join('\n'),
+    );
+  } else {
+    fs.rmSync(file, { force: true });
+  }
+}
+
 ipcMain.handle('remo:auto-launch', (_e, enabled) => {
+  if (process.platform === 'linux') {
+    if (typeof enabled === 'boolean') setLinuxAutostart(enabled);
+    return require('node:fs').existsSync(linuxAutostartFile());
+  }
   if (typeof enabled === 'boolean') app.setLoginItemSettings({ openAtLogin: enabled, args: ['--hidden'] });
   return app.getLoginItemSettings().openAtLogin;
 });
