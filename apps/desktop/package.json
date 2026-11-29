@@ -24,8 +24,8 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "electron": "44.6.0",
-    "electron-builder": "^26.15.3"
+    "electron": "45.5.0",
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "io.github.redrabbitdevs.remo",
