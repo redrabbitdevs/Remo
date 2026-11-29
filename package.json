@@ -2,7 +2,7 @@
   "name": "remo",
   "private": true,
   "version": "1.0.1",
-  "description": "Remo – a modern, cross-platform controller for Daikin Wi-Fi air conditioners and air purifiers (web, Windows, Android).",
+  "description": "Remo \u2013 a modern, cross-platform controller for Daikin Wi-Fi air conditioners and air purifiers (web, Windows, Linux, Android).",
   "license": "MIT",
   "workspaces": [
     "packages/*",
@@ -22,6 +22,7 @@
     "bridge": "npm run start -w @remo/bridge",
     "desktop": "npm run build:web && npm run start -w @remo/desktop",
     "dist:win": "npm run build:web && npm run dist:win -w @remo/desktop",
-    "android:sync": "npm run build:web && npm run sync -w @remo/mobile"
+    "android:sync": "npm run build:web && npm run sync -w @remo/mobile",
+    "dist:linux": "npm run build:web && npm run dist:linux -w @remo/desktop"
   }
 }

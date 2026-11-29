@@ -53,7 +53,7 @@
 
 ## New in Remo 🆕
 
-* **Three platforms from one code base**: web (PWA, installable, offline shell), Windows (installer + portable, tray, start with Windows, jump list "All units off"), Android (native LAN plugin, back-button navigation).
+* **Four platforms from one code base**: web (PWA, installable, offline shell), Windows (installer + portable, tray, start with Windows, jump list "All units off"), Linux (.deb, .rpm, AppImage for x64 and arm64, tray, start at login), Android (native LAN plugin, back-button navigation).
 * **Scenes**: one tap to set many units ("Good night", "Leaving home").
 * **All off** for the whole home or a group, with confirmation.
 * **Dashboard at a glance**: live room temperature/humidity, error and offline badges, last-seen time.

@@ -3,8 +3,13 @@
   "productName": "Remo",
   "version": "1.0.1",
   "private": true,
-  "description": "Remo for Windows \u2013 control Daikin Wi-Fi air conditioners and air purifiers.",
+  "description": "Remo for Windows and Linux \u2013 control Daikin Wi-Fi air conditioners and air purifiers.",
   "author": "Remo contributors",
+  "homepage": "https://github.com/redrabbitdevs/Remo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/redrabbitdevs/Remo.git"
+  },
   "license": "MIT",
   "main": "main.cjs",
   "scripts": {
@@ -14,7 +19,8 @@
     "dist:dir": "npm run prepare-app && electron-builder --dir --publish never",
     "test": "node --test scripts/main.test.cjs",
     "e2e": "npm run prepare-app && playwright test",
-    "test:transport": "node scripts/transport-under-electron.cjs"
+    "test:transport": "node scripts/transport-under-electron.cjs",
+    "dist:linux": "npm run prepare-app && electron-builder --linux --publish never"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.1",
@@ -68,9 +74,42 @@
     },
     "linux": {
       "target": [
-        "AppImage"
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "rpm",
+          "arch": [
+            "x64"
+          ]
+        }
       ],
-      "category": "Utility"
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "executableName": "remo",
+      "synopsis": "Controller for Daikin Wi-Fi air conditioners and air purifiers",
+      "description": "Remo controls Daikin Wi-Fi adapters (BRP069, BRP072, BRP084) on your local network: power, mode, temperature, schedules, energy and more.",
+      "artifactName": "Remo-${version}-linux-${arch}.${ext}",
+      "desktop": {
+        "entry": {
+          "Name": "Remo",
+          "Comment": "Control Daikin air conditioners",
+          "Keywords": "daikin;aircon;air conditioner;climate;hvac;",
+          "StartupWMClass": "Remo"
+        }
+      },
+      "maintainer": "Remo contributors"
     },
     "mac": {
       "target": [

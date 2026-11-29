@@ -1,6 +1,6 @@
 name: Release
 
-# Builds every platform and publishes a GitHub release with the Windows, Android and web builds.
+# Builds every platform and publishes a GitHub release with the Windows, Linux, Android and web builds.
 # Either push a tag like v1.0.0, or run this workflow manually (Actions → Release → Run workflow)
 # and enter the version: the tag is then created on the selected commit.
 on:
@@ -54,5 +54,8 @@ jobs:
           files: |
             Remo-web.zip
             artifacts/remo-windows/*.exe
+            artifacts/remo-linux/*.AppImage
+            artifacts/remo-linux/*.deb
+            artifacts/remo-linux/*.rpm
             artifacts/remo-android/Remo.apk
             artifacts/remo-android/Remo.aab
