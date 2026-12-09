@@ -23,9 +23,9 @@
     "dist:linux": "npm run prepare-app && electron-builder --linux --publish never"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
-    "electron": "44.6.0",
-    "electron-builder": "^26.15.3"
+    "@playwright/test": "^1.65.2",
+    "electron": "45.6.1",
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "io.github.redrabbitdevs.remo",
