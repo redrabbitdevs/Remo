@@ -1,15 +1,15 @@
 # Remo
 
-**A modern, open-source controller for Daikin Wi-Fi air conditioners and air purifiers – on the web, Windows and Android.**
+**A modern, open-source controller for Daikin Wi-Fi air conditioners and air purifiers – on the web, Windows, Linux and Android.**
 
 Remo rebuilds every feature of the official *DAIKIN Mobile Controller* app (v4.11.2), adds the things
 it was missing, and runs everywhere from one code base.
 
-| | Web | Windows | Android |
-|---|---|---|---|
-| Package | PWA / GitHub Pages / Docker bridge | NSIS installer (x64, arm64) + portable `.exe` | APK + AAB |
-| Talks to adapters through | Remo bridge on your LAN | Electron main process | Native Capacitor plugin |
-| Auto discovery | ✅ (via bridge) | ✅ | ✅ |
+| | Web | Windows | Linux | Android |
+|---|---|---|---|---|
+| Package | PWA / GitHub Pages / Docker bridge | NSIS installer (x64, arm64) + portable `.exe` | `.deb`, `.rpm`, AppImage (x64, arm64) | APK + AAB |
+| Talks to adapters through | Remo bridge on your LAN | Electron main process | Electron main process | Native Capacitor plugin |
+| Auto discovery | ✅ (via bridge) | ✅ | ✅ | ✅ |
 
 > Remo is not affiliated with Daikin. "Daikin" is a trademark of Daikin Industries, Ltd.
 
@@ -35,6 +35,7 @@ firmware ≥ 2.8 (JSON API).
 Download the latest build from **Releases** (tag `v*`) or from the artifacts of the **CI** workflow:
 
 * **Windows** – `Remo-<version>-setup-x64.exe` (installer; `-arm64` for ARM PCs) or `Remo-<version>-portable.exe`.
+* **Linux** – `Remo-<version>-linux-amd64.deb` (Ubuntu/Debian), `…-x86_64.rpm` (Fedora) or an AppImage; arm64 builds for Raspberry Pi. See [docs/LINUX.md](docs/LINUX.md).
 * **Android** – `Remo.apk` (sideload) or `Remo.aab` (Play Store).
 * **Web** – open the GitHub Pages site for the demo, or run the bridge at home (below).
 
@@ -64,6 +65,7 @@ npm run dev              # web app with hot reload (http://localhost:5173), Demo
 npm run bridge           # LAN bridge for the dev server (proxied at /api)
 npm run desktop          # run the Windows/Electron app
 npm run dist:win         # build Windows installer + portable exe
+npm run dist:linux       # build Linux AppImage, .deb and .rpm (needs `rpm` for the .rpm)
 npm run android:sync     # copy the web build into the Android project
 cd apps/mobile/android && ./gradlew assembleDebug
 ```
@@ -78,7 +80,7 @@ packages/core            Protocol library (TypeScript): legacy, HTTPS+key, dsiot
 packages/node-transport  Node LAN transport (HTTP, legacy TLS, UDP discovery) shared by bridge and desktop
 apps/web                 React UI (shared by all platforms)
 apps/bridge              LAN bridge + static server for the web app
-apps/desktop             Electron shell for Windows (tray, auto start, jump list)
+apps/desktop             Electron shell for Windows and Linux (tray, start at login, jump list)
 apps/mobile              Capacitor Android project + DaikinNet native plugin
 docs/                    Analysis, feature matrix, platform guides
 .github/workflows        CI (tests, e2e, Windows, Android, Docker), Pages, Release
@@ -87,7 +89,8 @@ docs/                    Analysis, feature matrix, platform guides
 ## CI / CD
 
 * **CI** (every push/PR): unit tests, type check, web build, Playwright e2e, Electron e2e on
-  Windows, Windows installer + portable build, Android APK/AAB build + lint, Docker image smoke test.
+  Windows, Windows installer + portable build, Linux AppImage/deb/rpm build with an end-to-end test of the
+  installed .deb, Android APK/AAB build + lint, Docker image smoke test.
 * **Pages** (main): deploys the web app to GitHub Pages.
 * **Release** (`v*` tag push, or Actions → Release → Run workflow with a version): builds everything and attaches the binaries to a GitHub release.
 
