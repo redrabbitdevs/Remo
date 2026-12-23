@@ -1,7 +1,7 @@
 {
   "name": "remo",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Remo \u2013 a modern, cross-platform controller for Daikin Wi-Fi air conditioners and air purifiers (web, Windows, Linux, Android).",
   "license": "MIT",
   "workspaces": [

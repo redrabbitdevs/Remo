@@ -1,7 +1,7 @@
 {
   "name": "@remo/desktop",
   "productName": "Remo",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "private": true,
   "description": "Remo for Windows and Linux – control Daikin Wi-Fi air conditioners and air purifiers.",
   "author": "Remo contributors",
